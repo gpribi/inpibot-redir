@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>INPI · detalle de acta</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 3rem; color: #333; }
+    .box { max-width: 480px; }
+    a { color: #015197; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p id="msg">Abriendo el detalle del acta en el INPI…</p>
+    <!-- El detalle del INPI solo responde a POST; este form lo reenvía por nosotros -->
+    <form id="f" method="post" action="https://portaltramites.inpi.gob.ar/MarcasConsultas/Resultado">
+      <input type="hidden" name="acta" id="acta">
+    </form>
+  </div>
+  <script>
+    (function () {
+      var acta = new URLSearchParams(window.location.search).get('acta');
+      var msg = document.getElementById('msg');
+      if (acta && /^\d+$/.test(acta)) {
+        document.getElementById('acta').value = acta;
+        document.getElementById('f').submit();
+      } else {
+        msg.innerHTML = 'Falta un número de acta válido. Usá <code>?acta=NNNNNNN</code> en la URL, ' +
+          'o buscá en <a href="https://portaltramites.inpi.gob.ar/marcasconsultas/busqueda">el portal del INPI</a>.';
+      }
+    })();
+  </script>
+</body>
+</html>
